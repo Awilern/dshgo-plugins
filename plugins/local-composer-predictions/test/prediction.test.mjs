@@ -204,7 +204,7 @@ test('模型不可用、助手运行中与特殊会话拒绝预测', async () =>
 
 // Minimal stand-in for the bridge: normalize effects and pending lifetime
 // exactly as the installed plugin checker's createTestHost does.
-import { createTestHost } from '../../../test-helper/testing.js'
+import { createTestHost } from '/root/.dsh/skills/dsh-go-plugin/kit/lib/testing.js'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'

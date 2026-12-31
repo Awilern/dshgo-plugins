@@ -1,0 +1,30 @@
+{
+  "name": "local-composer-predictions",
+  "version": "1.0.0",
+  "description": "输入预测 · dsh-composer-predictions 的 DSH Go 原生适配版",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "scripts": { "test": "node --test" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "engines": { "dsh": ">=0.2.1-rc.2 <0.3.0-0" },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "输入预测", "en": "Composer predictions" },
+    "icon": "sparkle",
+    "wants": ["draft"],
+    "contributes": {
+      "composer.actions": [
+        { "id": "predict", "label": { "zh": "输入预测", "en": "Predict" }, "icon": "sparkle" },
+        { "id": "accept", "label": { "zh": "采纳", "en": "Accept" }, "icon": "check" }
+      ],
+      "composer.strip": [
+        { "id": "preview", "icon": "sparkle", "panel": "candidates" }
+      ],
+      "panels": [
+        { "id": "candidates", "title": { "zh": "输入预测", "en": "Predictions" }, "icon": "sparkle", "placement": ["chat.panel", "session.tab"], "presentation": "sheet" }
+      ]
+    }
+  }
+}
